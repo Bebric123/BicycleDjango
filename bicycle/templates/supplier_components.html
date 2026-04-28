@@ -1,0 +1,24 @@
+{% extends "flatpages/default.html" %}
+
+{% block title %}
+<title>Лист поставщиков</title>
+{% endblock title %}
+
+{% block content %}
+    <h1>Лист поставщиков</h1>
+    {% for component in components %}
+        <div class='card'>
+            <div class='line-1'>
+                <p><a href="#">{{ component.supplier.name_supplier }}</a></p>
+            </div>
+            <div class='line-2'>
+                <div>
+                    <p>Рейтинг: {{ component.supplier.rating }}</p>
+                    <p>Закупочная цена: {{ component.zak_price }}</p>
+                    <p>Срок доставки в среднем: {{ component.ang_delivery }}</p>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    <a class='btn' href="{% url 'home' %}">Назад</a>
+{% endblock content %}

@@ -1,0 +1,19 @@
+{% extends "flatpages/default.html" %}
+
+{% block title %}
+<title>Вход</title>
+{% endblock title %}
+
+{% block content %}
+    <form class='form' method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <label for="">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+                <span class='alert-error'>{{ field.erorrs|join:", " }}</span>
+            {% endif %}
+        {% endfor %}
+        <button class='btn' type="submit">Войти</button>
+    </form>
+{% endblock content %}

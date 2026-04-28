@@ -1,0 +1,17 @@
+{% extends "flatpages/default.html" %}
+
+{% block title %}
+<title>Лист Пользователей</title>
+{% endblock title %}
+
+{% block content %}
+    <h1>Лист Пользователей</h1>
+    {% for component in components %}
+        <div class='card'>
+            <div class='line-1'>
+                <p><a href="{% url 'user_update' component.id %}  ">{{ component.login }}</a></p>
+            </div>
+        </div>
+    {% endfor %}
+    <a class='btn' href="{% url 'home' %}">Назад</a>
+{% endblock content %}

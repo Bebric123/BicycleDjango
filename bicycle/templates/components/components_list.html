@@ -1,0 +1,29 @@
+{% extends "flatpages/default.html" %}
+
+{% block title %}
+<title>Лист компонентов</title>
+{% endblock title %}
+
+{% block content %}
+    <h1>Лист компонентов</h1>
+    {% for component in components %}
+        <div class='card'>
+            <div class='line-1'>
+                <p><a href="{% url 'update_component' component.id %}">{{ component.type.type_compl }} | {{ component.name_compl}}</a></p>
+            </div>
+            <div class='line-2'>
+                <div>
+                    <p>Минимальное количество: {{ component.min_qty }} {{ component.unit }}</p>
+                    <p>Количество на складе: {{ component.qty_werehouse }} {{ component.unit }}</p>
+                    <p>Цена: {{ component.price_unit }} руб. / Ед. изм.: {{ component.unit }}</p>
+                </div>
+                <div class='line-3'>
+                    <p><b>Стоимость: {{ component.stock_value }} р.</b></p>
+                    <p><b>По плану: {{ component.stock_value }} шт.</b></p>
+                </div>
+            </div>
+            <a class="btn" href="{% url 'suppliers' component.id %}">Поставщики</a>
+            <a class="btn" href="{% url 'products' component.id %}">Продукты</a>
+        </div>
+    {% endfor %}
+{% endblock content %}
